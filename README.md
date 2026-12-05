@@ -54,3 +54,17 @@ npm run worker:test
 ```
 
 The reusable design system is included as `@hyperdata/design-system` in `packages/design-system`.
+
+## Deploy the website to Cloudflare Workers
+
+The public site (`hyperdatalab.org`, `www.hyperdatalab.org`) runs on Cloudflare Workers through
+[`@opennextjs/cloudflare`](https://opennext.js.org/cloudflare). Config lives in `wrangler.jsonc`
+(Worker `hyperdatalab-web`) and `open-next.config.ts`; this is separate from the API/R2 gateway Worker in
+`worker/wrangler.toml`.
+
+- `npm run preview` builds and runs the Worker locally in workerd.
+- `npm run deploy` builds and deploys to Cloudflare (`npx wrangler login` first).
+- Public `NEXT_PUBLIC_*` build values for production are in `.env.production` (they ship in the browser bundle; no secrets there).
+- Custom domains are declared under `routes` in `wrangler.jsonc` (`custom_domain: true`), so Cloudflare manages their DNS records and certificates.
+- Server bundles alias `@firebase/firestore` to its browser build (see `next.config.mjs`) because Workers forbid the `new Function` code generation used by the Node/gRPC build.
+- OpenNext recommends Linux/WSL for builds. On Windows, if `npm run deploy` fails while starting workerd, deploy the built output with `npx opennextjs-cloudflare build` followed by `OPEN_NEXT_DEPLOY=true npx wrangler deploy`.

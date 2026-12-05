@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start -p 3003",
     "lint": "next lint",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv cloudflare-env.d.ts",
     "seed": "node --env-file=.env.local scripts/seed-firebase-users.mjs",
     "seed:firebase-users": "npm run seed",
     "seed:workspace-admin": "node --env-file=.env.local scripts/seed-workspace-admin.mjs",
@@ -22,18 +25,20 @@
     "@tanstack/react-query-devtools": "^5.103.1",
     "firebase": "^13.2.0",
     "lenis": "^1.3.26",
-    "next": "15.5.7",
-    "react": "19.1.0",
-    "react-dom": "19.1.0",
+    "next": "^15.5.29",
+    "react": "^19.1.10",
+    "react-dom": "^19.1.10",
     "react-pdf": "^11.0.0"
   },
   "devDependencies": {
     "@cloudflare/vitest-plugin": "^1.8.0",
+    "@opennextjs/cloudflare": "^1.20.20",
     "@types/node": "^22.10.0",
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "firebase-admin": "^14.5.0",
     "typescript": "^5.7.2",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.0",
+    "wrangler": "^4.171.0"
   }
 }
