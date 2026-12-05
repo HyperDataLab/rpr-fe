@@ -13,6 +13,7 @@ coverage/
 .env
 .env.*
 !.env.example
+!.env.production
 
 # Firebase Admin service-account private keys
 *firebase-adminsdk-*.json
@@ -20,6 +21,11 @@ coverage/
 # Cloudflare Worker local credentials and state
 worker/.dev.vars
 worker/.wrangler/
+
+# OpenNext / Wrangler build output
+.open-next/
+.wrangler/
+.dev.vars
 
 # Logs
 *.log
